@@ -3,12 +3,10 @@
  * Downloads the aggregate ZIP archives produced by https://proton-generation.github.io/
  * for every client variant (AmneziaWG, WireSock, Clash, Xray):
  *   - ProtonVPN_<Client>_All.zip       (every server)
- *   - ProtonVPN_<Client>_Countries.zip (lowest-load server per country)
  *
  * The page is driven in a real headless browser, so the archives are exactly what the
  * site's buttons hand out. Output layout (flat, no subfolders):
  *   zips/ProtonVPN_<Client>_All.zip
- *   zips/ProtonVPN_<Client>_Countries.zip
  *   manifest.json
  */
 import { chromium } from 'playwright';
@@ -29,7 +27,6 @@ const CLIENTS = [
 
 const DOWNLOADS = [
   { key: 'all', button: 'btnDwnlAll', label: 'all servers', tag: 'All' },
-  { key: 'countries', button: 'btnDwnlCountry', label: 'per country', tag: 'Countries' },
 ];
 
 const log = (...args) => console.log(new Date().toISOString(), ...args);
@@ -111,8 +108,13 @@ async function main() {
     { timeout: 120000 },
   );
 
-  await fs.rm(OUT_DIR, { recursive: true, force: true });
   await fs.mkdir(OUT_DIR, { recursive: true });
+  // Drop the old per-country archives; only the All archives are kept.
+  for (const name of await fs.readdir(OUT_DIR)) {
+    if (/_Countries\.zip$/i.test(name)) {
+      await fs.rm(path.join(OUT_DIR, name), { force: true });
+    }
+  }
 
   const manifest = {
     generatedAt: new Date().toISOString(),

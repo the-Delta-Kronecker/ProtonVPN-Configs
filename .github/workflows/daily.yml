@@ -5,6 +5,12 @@ on:
     # Every day at 03:17 UTC
     - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      refresh_wireguard:
+        description: "Recreate all WireGuard configs (creates new certificates on the account)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -35,11 +41,12 @@ jobs:
       - name: Download ZIP archives from proton-generation.github.io
         run: node scripts/download.mjs
 
-      - name: Login to Proton VPN and download TCP OpenVPN configs
+      - name: Login to Proton VPN and download OpenVPN (TCP/UDP) and WireGuard configs
         env:
           PROTON_EMAIL: ${{ secrets.PROTON_EMAIL }}
           PROTON_PASSWORD: ${{ secrets.PROTON_PASSWORD }}
-        run: node scripts/proton-ovpn.mjs
+          WIREGUARD_REFRESH: ${{ inputs.refresh_wireguard }}
+        run: node scripts/proton-account.mjs
 
       - name: Commit and push updated archives
         run: |
@@ -50,5 +57,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: update ProtonVPN archives and TCP OpenVPN configs ($(date -u +%Y-%m-%d))"
+          git commit -m "chore: update ProtonVPN archives, OpenVPN (TCP/UDP) and WireGuard configs ($(date -u +%Y-%m-%d))"
           git push
