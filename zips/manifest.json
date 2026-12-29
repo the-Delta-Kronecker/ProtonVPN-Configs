@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T15:48:24.059Z",
+  "generatedAt": "2026-12-29T16:21:31.210Z",
   "source": "https://proton-generation.github.io/",
   "serverCount": 121,
   "countryCount": 10,
@@ -40,7 +40,7 @@
       "countries": {
         "file": "zips/clash/ProtonVPN_Countries.zip",
         "entries": 10,
-        "bytes": 32832
+        "bytes": 32830
       }
     },
     "xray": {
