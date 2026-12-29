@@ -40,6 +40,9 @@ zips/
 combined/
   ProtonVPN_Clash_All.yaml          # ALL servers as proxies in ONE Clash/Mihomo config
   ProtonVPN_Xray_All.json           # ALL servers as inbound/outbound pairs in ONE Xray config
+chained/
+  ProtonVPN_Clash_All.yaml          # proxy-chained Clash: every proxy dials through SOCKS 127.0.0.1:9050
+  ProtonVPN_Xray_All.json           # proxy-chained Xray: wireguard -> noise-out -> SOCKS 127.0.0.1:9050
 manifest.json                       # timestamp, settings, counts, sizes, config list (no credentials)
 ```
 
@@ -84,6 +87,20 @@ Per-client limitations imposed by the site itself:
 - `combined/ProtonVPN_Xray_All.json` — one Xray config where server *i* gets its own
   SOCKS (`10808+i`) and HTTP (`11808+i`) inbounds, a `wg-<server>` WireGuard outbound and
   a routing rule, sharing the single `noise-out` freedom outbound.
+
+## Proxy-chained configs (`chained/`)
+
+Every config is chained through one local SOCKS port — **127.0.0.1:9050** by default
+(override at build time with `SOCKS_HOST` / `SOCKS_PORT`):
+
+- `chained/ProtonVPN_Clash_All.yaml` — adds `TOR-SOCKS5` (`socks5`, 127.0.0.1:9050,
+  `udp: false`) and every WireGuard proxy gets `dialer-proxy: TOR-SOCKS5`.
+- `chained/ProtonVPN_Xray_All.json` — the shared `noise-out` freedom outbound gets
+  `streamSettings.sockopt.dialerProxy: socks-9050` and a `socks-9050` outbound
+  (`127.0.0.1:9050`) is appended, so the chain is
+  `wireguard -> noise-out -> socks-9050` for every server.
+
+Point the SOCKS port at any local SOCKS5 server (e.g. Tor on 9050).
 
 ## OpenVPN configs
 

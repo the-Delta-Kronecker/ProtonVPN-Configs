@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "the-Delta-Kronecker"
           git config user.email "diracdeltain001@proton.me"
-          git add -A zips combined manifest.json
+          git add -A zips combined chained manifest.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

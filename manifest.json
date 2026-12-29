@@ -1,38 +1,38 @@
 {
-  "generatedAt": "2026-12-29T19:15:00.537Z",
+  "generatedAt": "2026-12-29T19:37:31.554Z",
   "source": "https://proton-generation.github.io/",
-  "serverCount": 119,
+  "serverCount": 118,
   "countryCount": 10,
   "zips": {
     "amneziawg": {
       "label": "AmneziaWG",
       "file": "zips/ProtonVPN_AmneziaWG_All.zip",
-      "entries": 119,
-      "bytes": 204984
+      "entries": 118,
+      "bytes": 203193
     },
     "wiresock_quic": {
       "label": "WireSock (Ip=quic, Ib=chrome)",
       "file": "zips/ProtonVPN_WireSock_QUIC_All.zip",
-      "entries": 119,
-      "bytes": 172259
+      "entries": 118,
+      "bytes": 170743
     },
     "wiresock_dns": {
       "label": "WireSock (Ip=dns, Ib=chrome)",
       "file": "zips/ProtonVPN_WireSock_DNS_All.zip",
-      "entries": 119,
-      "bytes": 172140
+      "entries": 118,
+      "bytes": 170625
     },
     "clash": {
       "label": "Clash",
       "file": "zips/ProtonVPN_Clash_All.zip",
-      "entries": 119,
-      "bytes": 157915
+      "entries": 118,
+      "bytes": 156490
     },
     "xray": {
       "label": "Xray",
       "file": "zips/ProtonVPN_Xray_All.zip",
-      "entries": 119,
-      "bytes": 499400
+      "entries": 118,
+      "bytes": 495130
     }
   },
   "ovpn": {
@@ -1337,13 +1337,26 @@
   "combined": {
     "clash": {
       "file": "combined/ProtonVPN_Clash_All.yaml",
-      "proxies": 119
+      "proxies": 118
     },
     "xray": {
       "file": "combined/ProtonVPN_Xray_All.json",
-      "servers": 119,
-      "inbounds": 238,
-      "outbounds": 120
+      "servers": 118,
+      "inbounds": 236,
+      "outbounds": 119
+    },
+    "chained": {
+      "socks": "127.0.0.1:9050",
+      "clash": {
+        "file": "chained/ProtonVPN_Clash_All.yaml",
+        "proxies": 118
+      },
+      "xray": {
+        "file": "chained/ProtonVPN_Xray_All.json",
+        "servers": 118,
+        "inbounds": 236,
+        "outbounds": 120
+      }
     }
   }
 }

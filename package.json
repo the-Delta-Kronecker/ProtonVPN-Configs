@@ -6,6 +6,7 @@
   "description": "Daily downloader for ProtonVPN configuration archives from proton-generation.github.io",
   "scripts": {
     "download": "node scripts/download.mjs",
+    "combined": "node scripts/build-combined.mjs",
     "account": "node scripts/proton-account.mjs"
   },
   "dependencies": {

@@ -396,8 +396,10 @@ async function main() {
   manifest.combined = {
     clash: { file: combined.clash.file, proxies: combined.clash.proxies },
     xray: { file: combined.xray.file, servers: combined.xray.servers, inbounds: combined.xray.inbounds, outbounds: combined.xray.outbounds },
+    chained: combined.chained,
   };
   log(`Combined: ${combined.clash.file} (${combined.clash.proxies} proxies), ${combined.xray.file} (${combined.xray.servers} servers)`);
+  log(`Chained via ${combined.chained.socks}: ${combined.chained.clash.file}, ${combined.chained.xray.file}`);
 
   await fs.writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
   log('Done. Manifest written.');

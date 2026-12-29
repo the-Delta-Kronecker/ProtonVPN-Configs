@@ -6,6 +6,11 @@
  *   combined/ProtonVPN_Clash_All.yaml  - every server as one proxy in one Clash config
  *   combined/ProtonVPN_Xray_All.json   - every server as its own inbound/outbound pair
  *                                        in one Xray config
+ *
+ * Proxy-chained versions (everything chained through one local SOCKS port,
+ * default 127.0.0.1:9050; override with SOCKS_HOST / SOCKS_PORT):
+ *   chained/ProtonVPN_Clash_All.yaml   - every proxy gets dialer-proxy: TOR-SOCKS5
+ *   chained/ProtonVPN_Xray_All.json    - wireguard -> noise-out -> socks outbound
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -19,6 +24,11 @@ const PROXY_GROUP = 'PROXY';
 const AUTO_GROUP = 'Auto';
 const LB_GROUP = 'Load Balance';
 const GROUP_URL = 'https://www.gstatic.com/generate_204';
+
+const SOCKS_HOST = process.env.SOCKS_HOST || '127.0.0.1';
+const SOCKS_PORT = Number(process.env.SOCKS_PORT || 9050);
+const TOR_NAME = 'TOR-SOCKS5';
+const CHAIN_SOCKS_TAG = `socks-${SOCKS_PORT}`;
 
 // Top-level section of the reference Clash/Mihomo structure (from the user's ProtonChane project).
 const CLASH_HEADER = {
@@ -95,8 +105,9 @@ const naturalKey = (a, b) => {
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
-export async function buildCombined(outDir = path.join(ROOT, 'combined')) {
+export async function buildCombined(outDir = path.join(ROOT, 'combined'), chainedDir = path.join(ROOT, 'chained')) {
   await fs.mkdir(outDir, { recursive: true });
+  await fs.mkdir(chainedDir, { recursive: true });
   const zipsDir = path.join(ROOT, 'zips');
 
   // ---------- Clash: one YAML with all proxies ----------
@@ -133,6 +144,20 @@ export async function buildCombined(outDir = path.join(ROOT, 'combined')) {
   };
   const clashPath = path.join(outDir, 'ProtonVPN_Clash_All.yaml');
   await fs.writeFile(clashPath, stringifyYaml(clashDoc, { lineWidth: 0, defaultStringType: 'QUOTE_DOUBLE' }) + '\n', 'utf8');
+
+  // Chained Clash: a SOCKS5 proxy on the local SOCKS port; every WireGuard proxy dials through it.
+  const chainedClashProxies = [
+    { name: TOR_NAME, type: 'socks5', server: SOCKS_HOST, port: SOCKS_PORT, udp: false },
+    ...proxies.map((p) => ({ ...clone(p), 'dialer-proxy': TOR_NAME })),
+  ];
+  const chainedClashDoc = {
+    ...clone(CLASH_HEADER),
+    proxies: chainedClashProxies,
+    'proxy-groups': clone(clashDoc['proxy-groups']),
+    rules: clone(clashDoc.rules),
+  };
+  const chainedClashPath = path.join(chainedDir, 'ProtonVPN_Clash_All.yaml');
+  await fs.writeFile(chainedClashPath, stringifyYaml(chainedClashDoc, { lineWidth: 0, defaultStringType: 'QUOTE_DOUBLE' }) + '\n', 'utf8');
 
   // ---------- Xray: one JSON with every server ----------
   const xrayZip = await JSZip.loadAsync(await fs.readFile(path.join(zipsDir, 'ProtonVPN_Xray_All.zip')));
@@ -181,14 +206,31 @@ export async function buildCombined(outDir = path.join(ROOT, 'combined')) {
   const xrayPath = path.join(outDir, 'ProtonVPN_Xray_All.json');
   await fs.writeFile(xrayPath, JSON.stringify(xrayDoc, null, 4) + '\n', 'utf8');
 
+  // Chained Xray: wireguard -> noise-out -> local SOCKS outbound.
+  const chainedXrayDoc = clone(xrayDoc);
+  const chainedNoise = chainedXrayDoc.outbounds.find((o) => o.tag === NOISE_TAG);
+  chainedNoise.streamSettings = { sockopt: { dialerProxy: CHAIN_SOCKS_TAG } };
+  chainedXrayDoc.outbounds.push({
+    protocol: 'socks',
+    settings: { servers: [{ address: SOCKS_HOST, port: SOCKS_PORT }] },
+    tag: CHAIN_SOCKS_TAG,
+  });
+  const chainedXrayPath = path.join(chainedDir, 'ProtonVPN_Xray_All.json');
+  await fs.writeFile(chainedXrayPath, JSON.stringify(chainedXrayDoc, null, 4) + '\n', 'utf8');
+
   return {
     clash: { file: path.posix.join('combined', path.basename(clashPath)), proxies: proxies.length },
     xray: { file: path.posix.join('combined', path.basename(xrayPath)), servers: portMap.length, inbounds: inbounds.length, outbounds: outbounds.length, ports: portMap },
+    chained: {
+      socks: `${SOCKS_HOST}:${SOCKS_PORT}`,
+      clash: { file: path.posix.join('chained', path.basename(chainedClashPath)), proxies: proxies.length },
+      xray: { file: path.posix.join('chained', path.basename(chainedXrayPath)), servers: portMap.length, inbounds: inbounds.length, outbounds: chainedXrayDoc.outbounds.length },
+    },
   };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   buildCombined().then((r) => {
-    console.log('Combined built:', JSON.stringify({ clash: r.clash, xray: { ...r.xray, ports: undefined } }));
+    console.log('Combined built:', JSON.stringify({ clash: r.clash, xray: { ...r.xray, ports: undefined }, chained: r.chained }));
   }).catch((e) => { console.error('FATAL:', e.message || e); process.exit(1); });
 }
