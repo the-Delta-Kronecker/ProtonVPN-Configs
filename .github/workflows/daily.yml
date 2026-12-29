@@ -38,7 +38,7 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 
-      - name: Download ZIP archives from proton-generation.github.io
+      - name: Download full-profile archives and combined Clash/Xray configs from proton-generation.github.io
         run: node scripts/download.mjs
 
       - name: Login to Proton VPN and download OpenVPN (TCP/UDP) and WireGuard configs
@@ -52,10 +52,10 @@ jobs:
         run: |
           git config user.name "the-Delta-Kronecker"
           git config user.email "diracdeltain001@proton.me"
-          git add -A zips manifest.json
+          git add -A zips combined manifest.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: update ProtonVPN archives, OpenVPN (TCP/UDP) and WireGuard configs ($(date -u +%Y-%m-%d))"
+          git commit -m "chore: update ProtonVPN archives, OpenVPN (TCP/UDP), WireGuard and combined Clash/Xray configs ($(date -u +%Y-%m-%d))"
           git push

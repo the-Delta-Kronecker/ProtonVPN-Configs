@@ -1,40 +1,38 @@
 {
-  "generatedAt": "2026-12-29T18:53:49.515Z",
+  "generatedAt": "2026-12-29T19:13:32.558Z",
   "source": "https://proton-generation.github.io/",
-  "serverCount": 121,
+  "serverCount": 118,
   "countryCount": 10,
   "zips": {
     "amneziawg": {
       "label": "AmneziaWG",
-      "all": {
-        "file": "zips/ProtonVPN_AmneziaWG_All.zip",
-        "entries": 121,
-        "bytes": 361548
-      }
+      "file": "zips/ProtonVPN_AmneziaWG_All.zip",
+      "entries": 118,
+      "bytes": 203194
     },
-    "wiresock": {
-      "label": "WireSock",
-      "all": {
-        "file": "zips/ProtonVPN_WireSock_All.zip",
-        "entries": 121,
-        "bytes": 61831
-      }
+    "wiresock_quic": {
+      "label": "WireSock (Ip=quic, Ib=chrome)",
+      "file": "zips/ProtonVPN_WireSock_QUIC_All.zip",
+      "entries": 118,
+      "bytes": 170744
+    },
+    "wiresock_dns": {
+      "label": "WireSock (Ip=dns, Ib=chrome)",
+      "file": "zips/ProtonVPN_WireSock_DNS_All.zip",
+      "entries": 118,
+      "bytes": 170626
     },
     "clash": {
       "label": "Clash",
-      "all": {
-        "file": "zips/ProtonVPN_Clash_All.zip",
-        "entries": 121,
-        "bytes": 397019
-      }
+      "file": "zips/ProtonVPN_Clash_All.zip",
+      "entries": 118,
+      "bytes": 156491
     },
     "xray": {
       "label": "Xray",
-      "all": {
-        "file": "zips/ProtonVPN_Xray_All.zip",
-        "entries": 121,
-        "bytes": 720822
-      }
+      "file": "zips/ProtonVPN_Xray_All.zip",
+      "entries": 118,
+      "bytes": 495131
     }
   },
   "ovpn": {
@@ -1234,5 +1232,46 @@
         "file": "nl-free-139.conf"
       }
     ]
+  },
+  "settings": {
+    "port": "443",
+    "mtu": "1320",
+    "i1Domain": "www.cloudflare.com",
+    "awg1": {
+      "jc": "8",
+      "jmin": "8",
+      "jmax": "80"
+    },
+    "awg2": {
+      "i2": "<b 0xf6ab3267fa><t><rc 20><r 80>",
+      "i3": "<r 200>",
+      "i4": "<t><rc 24><r 100>",
+      "i5": "<rd 24><r 120>"
+    },
+    "wiresock": {
+      "id": "apteka.ru",
+      "ib": "chrome"
+    },
+    "awg3": {
+      "cpa": "0-64",
+      "mha": "18-26",
+      "kt": "8-12",
+      "rat": "171-196",
+      "rkat": "110-130",
+      "rt": "6-9"
+    },
+    "keepalive": "25"
+  },
+  "combined": {
+    "clash": {
+      "file": "combined/ProtonVPN_Clash_All.yaml",
+      "proxies": 118
+    },
+    "xray": {
+      "file": "combined/ProtonVPN_Xray_All.json",
+      "servers": 118,
+      "inbounds": 236,
+      "outbounds": 119
+    }
   }
 }
