@@ -142,8 +142,11 @@ export async function buildCombined(outDir = path.join(ROOT, 'combined'), chaine
     ],
     rules: ['MATCH,PROXY'],
   };
+  // Match the reference structure/style (same as Python yaml.dump):
+  // unindented block sequences, single quotes only where needed.
+  const YAML_STYLE = { lineWidth: 0, indentSeq: false, singleQuote: true };
   const clashPath = path.join(outDir, 'ProtonVPN_Clash_All.yaml');
-  await fs.writeFile(clashPath, stringifyYaml(clashDoc, { lineWidth: 0, defaultStringType: 'QUOTE_DOUBLE' }) + '\n', 'utf8');
+  await fs.writeFile(clashPath, stringifyYaml(clashDoc, YAML_STYLE) + '\n', 'utf8');
 
   // Chained Clash: a SOCKS5 proxy on the local SOCKS port; every WireGuard proxy dials through it.
   const chainedClashProxies = [
@@ -157,7 +160,7 @@ export async function buildCombined(outDir = path.join(ROOT, 'combined'), chaine
     rules: clone(clashDoc.rules),
   };
   const chainedClashPath = path.join(chainedDir, 'ProtonVPN_Clash_All.yaml');
-  await fs.writeFile(chainedClashPath, stringifyYaml(chainedClashDoc, { lineWidth: 0, defaultStringType: 'QUOTE_DOUBLE' }) + '\n', 'utf8');
+  await fs.writeFile(chainedClashPath, stringifyYaml(chainedClashDoc, YAML_STYLE) + '\n', 'utf8');
 
   // ---------- Xray: one JSON with every server ----------
   const xrayZip = await JSZip.loadAsync(await fs.readFile(path.join(zipsDir, 'ProtonVPN_Xray_All.zip')));
