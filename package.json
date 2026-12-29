@@ -1,0 +1,13 @@
+{
+  "name": "proton-vpn-configs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily downloader for ProtonVPN configuration archives from proton-generation.github.io",
+  "scripts": {
+    "download": "node scripts/download.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  }
+}
