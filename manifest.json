@@ -1,47 +1,47 @@
 {
-  "generatedAt": "2026-12-29T19:13:32.558Z",
+  "generatedAt": "2026-12-29T19:15:00.537Z",
   "source": "https://proton-generation.github.io/",
-  "serverCount": 118,
+  "serverCount": 119,
   "countryCount": 10,
   "zips": {
     "amneziawg": {
       "label": "AmneziaWG",
       "file": "zips/ProtonVPN_AmneziaWG_All.zip",
-      "entries": 118,
-      "bytes": 203194
+      "entries": 119,
+      "bytes": 204984
     },
     "wiresock_quic": {
       "label": "WireSock (Ip=quic, Ib=chrome)",
       "file": "zips/ProtonVPN_WireSock_QUIC_All.zip",
-      "entries": 118,
-      "bytes": 170744
+      "entries": 119,
+      "bytes": 172259
     },
     "wiresock_dns": {
       "label": "WireSock (Ip=dns, Ib=chrome)",
       "file": "zips/ProtonVPN_WireSock_DNS_All.zip",
-      "entries": 118,
-      "bytes": 170626
+      "entries": 119,
+      "bytes": 172140
     },
     "clash": {
       "label": "Clash",
       "file": "zips/ProtonVPN_Clash_All.zip",
-      "entries": 118,
-      "bytes": 156491
+      "entries": 119,
+      "bytes": 157915
     },
     "xray": {
       "label": "Xray",
       "file": "zips/ProtonVPN_Xray_All.zip",
-      "entries": 118,
-      "bytes": 495131
+      "entries": 119,
+      "bytes": 499400
     }
   },
   "ovpn": {
-    "generatedAt": "2026-12-29T18:54:03.393Z",
+    "generatedAt": "2026-12-29T19:15:18.826Z",
     "account": "d***@gmail.com",
     "tcp": {
       "archive": "zips/ProtonVPN_OVPN_TCP.zip",
       "entries": 122,
-      "bytes": 412572,
+      "bytes": 412568,
       "configs": [
         {
           "server": "CA-FREE#7",
@@ -536,7 +536,7 @@
     "udp": {
       "archive": "zips/ProtonVPN_OVPN_UDP.zip",
       "entries": 122,
-      "bytes": 413945,
+      "bytes": 413943,
       "configs": [
         {
           "server": "CA-FREE#7",
@@ -1030,40 +1030,16 @@
     }
   },
   "wireguard": {
-    "generatedAt": "2026-12-29T19:04:29.527Z",
+    "generatedAt": "2026-12-29T19:26:42.087Z",
     "archive": "zips/ProtonVPN_WireGuard.zip",
-    "entries": 24,
-    "bytes": 10578,
-    "created": 7,
-    "reused": 17,
+    "entries": 48,
+    "bytes": 21678,
+    "created": 24,
+    "reused": 24,
     "missing": [
-      "NL-FREE#135",
-      "NL-FREE#137",
-      "NL-FREE#138",
-      "NL-FREE#140",
-      "NL-FREE#141",
-      "NL-FREE#142",
-      "NL-FREE#143",
-      "NL-FREE#144",
-      "NL-FREE#145",
-      "NL-FREE#146",
-      "NL-FREE#147",
-      "NL-FREE#148",
-      "NL-FREE#149",
-      "NL-FREE#150",
-      "NL-FREE#151",
-      "NL-FREE#152",
-      "NL-FREE#153",
-      "NL-FREE#157",
-      "NL-FREE#159",
-      "NL-FREE#160",
-      "NL-FREE#162",
-      "NL-FREE#164",
       "NL-FREE#209",
-      "NL-FREE#210",
       "NL-FREE#211",
       "NL-FREE#227",
-      "NL-FREE#228",
       "NL-FREE#229",
       "NL-FREE#230",
       "NL-FREE#231",
@@ -1224,12 +1200,108 @@
         "file": "nl-free-133.conf"
       },
       {
+        "server": "NL-FREE#135",
+        "file": "nl-free-135.conf"
+      },
+      {
         "server": "NL-FREE#136",
         "file": "nl-free-136.conf"
       },
       {
+        "server": "NL-FREE#137",
+        "file": "nl-free-137.conf"
+      },
+      {
+        "server": "NL-FREE#138",
+        "file": "nl-free-138.conf"
+      },
+      {
         "server": "NL-FREE#139",
         "file": "nl-free-139.conf"
+      },
+      {
+        "server": "NL-FREE#140",
+        "file": "nl-free-140.conf"
+      },
+      {
+        "server": "NL-FREE#141",
+        "file": "nl-free-141.conf"
+      },
+      {
+        "server": "NL-FREE#142",
+        "file": "nl-free-142.conf"
+      },
+      {
+        "server": "NL-FREE#143",
+        "file": "nl-free-143.conf"
+      },
+      {
+        "server": "NL-FREE#144",
+        "file": "nl-free-144.conf"
+      },
+      {
+        "server": "NL-FREE#145",
+        "file": "nl-free-145.conf"
+      },
+      {
+        "server": "NL-FREE#146",
+        "file": "nl-free-146.conf"
+      },
+      {
+        "server": "NL-FREE#147",
+        "file": "nl-free-147.conf"
+      },
+      {
+        "server": "NL-FREE#148",
+        "file": "nl-free-148.conf"
+      },
+      {
+        "server": "NL-FREE#149",
+        "file": "nl-free-149.conf"
+      },
+      {
+        "server": "NL-FREE#150",
+        "file": "nl-free-150.conf"
+      },
+      {
+        "server": "NL-FREE#151",
+        "file": "nl-free-151.conf"
+      },
+      {
+        "server": "NL-FREE#152",
+        "file": "nl-free-152.conf"
+      },
+      {
+        "server": "NL-FREE#153",
+        "file": "nl-free-153.conf"
+      },
+      {
+        "server": "NL-FREE#157",
+        "file": "nl-free-157.conf"
+      },
+      {
+        "server": "NL-FREE#159",
+        "file": "nl-free-159.conf"
+      },
+      {
+        "server": "NL-FREE#160",
+        "file": "nl-free-160.conf"
+      },
+      {
+        "server": "NL-FREE#162",
+        "file": "nl-free-162.conf"
+      },
+      {
+        "server": "NL-FREE#164",
+        "file": "nl-free-164.conf"
+      },
+      {
+        "server": "NL-FREE#210",
+        "file": "nl-free-210.conf"
+      },
+      {
+        "server": "NL-FREE#228",
+        "file": "nl-free-228.conf"
       }
     ]
   },
@@ -1265,13 +1337,13 @@
   "combined": {
     "clash": {
       "file": "combined/ProtonVPN_Clash_All.yaml",
-      "proxies": 118
+      "proxies": 119
     },
     "xray": {
       "file": "combined/ProtonVPN_Xray_All.json",
-      "servers": 118,
-      "inbounds": 236,
-      "outbounds": 119
+      "servers": 119,
+      "inbounds": 238,
+      "outbounds": 120
     }
   }
 }
