@@ -9,6 +9,7 @@
     "ovpn": "node scripts/proton-ovpn.mjs"
   },
   "dependencies": {
+    "jszip": "^3.10.1",
     "playwright": "^1.57.0"
   }
 }

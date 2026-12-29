@@ -14,31 +14,30 @@ to the Proton account with the `PROTON_EMAIL` / `PROTON_PASSWORD` repository sec
 reads the OpenVPN credentials from the account page, downloads all Free-server configs
 over TCP, and commits everything.
 
-> **This repository must stay private**: `ovpn/*.ovpn` contain the account's OpenVPN
-> username and password. Never make it public and never print the secrets.
+> **This repository must stay private**: the `.ovpn` files inside
+> `zips/ProtonVPN_OVPN_TCP.zip` contain the account's OpenVPN username and password.
+> Never make it public and never print the secrets.
 
 ## Archive layout
 
+`zips/` is flat — only ZIP files, no subfolders:
+
 ```
 zips/
-  amneziawg/
-    ProtonVPN_All.zip        # every server
-    ProtonVPN_Countries.zip  # best (lowest load) server per country
-  wiresock/
-    ProtonVPN_All.zip
-    ProtonVPN_Countries.zip
-  clash/
-    ProtonVPN_All.zip
-    ProtonVPN_Countries.zip
-  xray/
-    ProtonVPN_All.zip
-    ProtonVPN_Countries.zip
-  manifest.json              # timestamp, server counts, entry counts, sizes
-ovpn/
-  ca-free-7.protonvpn.tcp.ovpn
-  ...                        # 122 Free-server configs, proto tcp, inline <auth-user-pass>
-  manifest.json              # timestamp, protocol, config list (no credentials)
+  ProtonVPN_AmneziaWG_All.zip
+  ProtonVPN_AmneziaWG_Countries.zip
+  ProtonVPN_WireSock_All.zip
+  ProtonVPN_WireSock_Countries.zip
+  ProtonVPN_Clash_All.zip
+  ProtonVPN_Clash_Countries.zip
+  ProtonVPN_Xray_All.zip
+  ProtonVPN_Xray_Countries.zip
+  ProtonVPN_OVPN_TCP.zip       # 122 Free-server .ovpn configs, flat, credentials embedded
+manifest.json                  # timestamp, counts, sizes, config list (no credentials)
 ```
+
+Inside `ProtonVPN_OVPN_TCP.zip` all `.ovpn` files sit at the archive root (no nested
+folder). They are `proto tcp` and carry an inline `<auth-user-pass>` block.
 
 ## OpenVPN configs
 
@@ -60,7 +59,8 @@ ovpn/
 - The Proton account login is passed to the workflow via repository secrets
   `PROTON_EMAIL` and `PROTON_PASSWORD`; the login password is never written to disk.
   The OpenVPN username/password read from the account are embedded in the generated
-  `.ovpn` files (which is why this repository is private).
+  `.ovpn` files packed into `zips/ProtonVPN_OVPN_TCP.zip` (which is why this repository
+  is private).
 
 Client variants correspond to the site's "Клиент" selector:
 

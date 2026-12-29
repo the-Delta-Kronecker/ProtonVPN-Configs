@@ -2,23 +2,25 @@
 /**
  * Logs into a Proton VPN account, reads the OpenVPN username/password from the
  * account settings, downloads every available Free-server OpenVPN configuration
- * over TCP, embeds the credentials inline into each .ovpn file, and writes them
- * to ovpn/.
+ * over TCP, embeds the credentials inline into each .ovpn file, and packs all of
+ * them (flat, no subfolder) into zips/ProtonVPN_OVPN_TCP.zip.
  *
  * Environment variables:
  *   PROTON_EMAIL / PROTON_PASSWORD  Proton Account credentials (required)
- *   OUT_DIR                         output directory (default: ovpn)
+ *   OUT_DIR                         zip output directory (default: zips)
  *   PLAYWRIGHT_CHROMIUM_EXECUTABLE  optional local Chromium binary
  *   PROTON_HEADLESS                 "false" to watch the browser (default: true)
  */
 import { chromium } from 'playwright';
+import JSZip from 'jszip';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT_DIR = path.resolve(ROOT, process.env.OUT_DIR || 'ovpn');
+const OUT_DIR = path.resolve(ROOT, process.env.OUT_DIR || 'zips');
+const ZIP_NAME = 'ProtonVPN_OVPN_TCP.zip';
 const EMAIL = process.env.PROTON_EMAIL;
 const PASSWORD = process.env.PROTON_PASSWORD;
 
@@ -192,16 +194,8 @@ async function main() {
     const { username, password } = await getOpenVpnCredentials(page);
     const files = await downloadConfigs(page, tmpDir);
 
-    await fs.rm(OUT_DIR, { recursive: true, force: true });
-    await fs.mkdir(OUT_DIR, { recursive: true });
-
-    const manifest = {
-      generatedAt: new Date().toISOString(),
-      protocol: 'tcp',
-      account: EMAIL.replace(/^(.).*(@.*)$/, '$1***$2'),
-      count: files.length,
-      configs: [],
-    };
+    const zip = new JSZip();
+    const configs = [];
 
     for (const f of files) {
       let text = await fs.readFile(f.dest, 'utf8');
@@ -217,12 +211,36 @@ async function main() {
         throw new Error(`Failed to embed credentials in ${f.suggested}`);
       }
       const outName = f.suggested.replace(/\.ovpn$/i, '') + '.ovpn';
-      await fs.writeFile(path.join(OUT_DIR, outName), text, 'utf8');
-      manifest.configs.push({ server: f.serverName, file: path.posix.join('ovpn', outName) });
+      // Flat inside the archive: no subfolder.
+      zip.file(outName, text, { createFolders: false });
+      configs.push({ server: f.serverName, file: outName });
     }
-    manifest.configs.sort((a, b) => a.server.localeCompare(b.server, 'en', { numeric: true }));
-    await fs.writeFile(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-    log(`Done. Wrote ${manifest.configs.length} configs to ${path.relative(ROOT, OUT_DIR)}`);
+    configs.sort((a, b) => a.server.localeCompare(b.server, 'en', { numeric: true }));
+
+    await fs.mkdir(OUT_DIR, { recursive: true });
+    const zipPath = path.join(OUT_DIR, ZIP_NAME);
+    const buf = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
+    await fs.writeFile(zipPath, buf);
+    const entries = Object.keys(zip.files).filter((n) => !zip.files[n].dir).length;
+    log(`Wrote zips/${ZIP_NAME} (${entries} configs, ${buf.length} bytes)`);
+
+    // Merge into the root manifest.json (written first by download.mjs).
+    const manifestPath = path.join(ROOT, 'manifest.json');
+    let manifest = {};
+    try {
+      manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+    } catch {}
+    manifest.ovpn = {
+      generatedAt: new Date().toISOString(),
+      protocol: 'tcp',
+      account: EMAIL.replace(/^(.).*(@.*)$/, '$1***$2'),
+      archive: path.posix.join('zips', ZIP_NAME),
+      entries,
+      bytes: buf.length,
+      configs,
+    };
+    await fs.writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+    log(`Done. Embedded credentials into ${configs.length} configs.`);
   } finally {
     await browser.close();
     await fs.rm(tmpDir, { recursive: true, force: true });

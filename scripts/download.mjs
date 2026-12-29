@@ -2,14 +2,14 @@
 /**
  * Downloads the aggregate ZIP archives produced by https://proton-generation.github.io/
  * for every client variant (AmneziaWG, WireSock, Clash, Xray):
- *   - ProtonVPN_All.zip       (every server)
- *   - ProtonVPN_Countries.zip (lowest-load server per country)
+ *   - ProtonVPN_<Client>_All.zip       (every server)
+ *   - ProtonVPN_<Client>_Countries.zip (lowest-load server per country)
  *
  * The page is driven in a real headless browser, so the archives are exactly what the
- * site's buttons hand out. Output layout:
- *   zips/<client>/ProtonVPN_All.zip
- *   zips/<client>/ProtonVPN_Countries.zip
- *   zips/manifest.json
+ * site's buttons hand out. Output layout (flat, no subfolders):
+ *   zips/ProtonVPN_<Client>_All.zip
+ *   zips/ProtonVPN_<Client>_Countries.zip
+ *   manifest.json
  */
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
@@ -28,8 +28,8 @@ const CLIENTS = [
 ];
 
 const DOWNLOADS = [
-  { key: 'all', button: 'btnDwnlAll', label: 'all servers' },
-  { key: 'countries', button: 'btnDwnlCountry', label: 'per country' },
+  { key: 'all', button: 'btnDwnlAll', label: 'all servers', tag: 'All' },
+  { key: 'countries', button: 'btnDwnlCountry', label: 'per country', tag: 'Countries' },
 ];
 
 const log = (...args) => console.log(new Date().toISOString(), ...args);
@@ -119,7 +119,7 @@ async function main() {
     source: SITE,
     serverCount,
     countryCount,
-    clients: {},
+    zips: {},
   };
 
   for (const client of CLIENTS) {
@@ -146,9 +146,7 @@ async function main() {
     );
     if (!radioChecked) throw new Error(`failed to select client ${client.id}`);
 
-    const dir = path.join(OUT_DIR, client.id);
-    await fs.mkdir(dir, { recursive: true });
-    manifest.clients[client.id] = { label: client.label };
+    manifest.zips[client.id] = { label: client.label };
 
     for (const dl of DOWNLOADS) {
       await page.waitForFunction(
@@ -171,15 +169,15 @@ async function main() {
           `Download failed for ${client.label}/${dl.label}: ${err.message} | alert: ${await alertText()}`,
         );
       }
-      const suggested = download.suggestedFilename() || 'ProtonVPN.zip';
-      const dest = path.join(dir, suggested);
+      const outName = `ProtonVPN_${client.label}_${dl.tag}.zip`;
+      const dest = path.join(OUT_DIR, outName);
       await download.saveAs(dest);
       const size = (await fs.stat(dest)).size;
       const entries = await zipEntryCount(dest);
       if (entries === 0) throw new Error(`Downloaded archive is empty: ${dest}`);
       log(`  saved ${path.relative(ROOT, dest)} (${entries} entries, ${size} bytes)`);
-      manifest.clients[client.id][dl.key] = {
-        file: path.posix.join('zips', client.id, suggested),
+      manifest.zips[client.id][dl.key] = {
+        file: path.posix.join('zips', outName),
         entries,
         bytes: size,
       };
@@ -187,7 +185,7 @@ async function main() {
   }
 
   await fs.writeFile(
-    path.join(OUT_DIR, 'manifest.json'),
+    path.join(ROOT, 'manifest.json'),
     JSON.stringify(manifest, null, 2) + '\n',
     'utf8',
   );

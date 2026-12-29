@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "the-Delta-Kronecker"
           git config user.email "diracdeltain001@proton.me"
-          git add -A zips ovpn
+          git add -A zips manifest.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

@@ -1,0 +1,558 @@
+{
+  "generatedAt": "2026-12-29T16:36:48.655Z",
+  "source": "https://proton-generation.github.io/",
+  "serverCount": 116,
+  "countryCount": 10,
+  "zips": {
+    "amneziawg": {
+      "label": "AmneziaWG",
+      "all": {
+        "file": "zips/ProtonVPN_AmneziaWG_All.zip",
+        "entries": 116,
+        "bytes": 346781
+      },
+      "countries": {
+        "file": "zips/ProtonVPN_AmneziaWG_Countries.zip",
+        "entries": 10,
+        "bytes": 29905
+      }
+    },
+    "wiresock": {
+      "label": "WireSock",
+      "all": {
+        "file": "zips/ProtonVPN_WireSock_All.zip",
+        "entries": 116,
+        "bytes": 59449
+      },
+      "countries": {
+        "file": "zips/ProtonVPN_WireSock_Countries.zip",
+        "entries": 10,
+        "bytes": 5135
+      }
+    },
+    "clash": {
+      "label": "Clash",
+      "all": {
+        "file": "zips/ProtonVPN_Clash_All.zip",
+        "entries": 116,
+        "bytes": 380820
+      },
+      "countries": {
+        "file": "zips/ProtonVPN_Clash_Countries.zip",
+        "entries": 10,
+        "bytes": 32835
+      }
+    },
+    "xray": {
+      "label": "Xray",
+      "all": {
+        "file": "zips/ProtonVPN_Xray_All.zip",
+        "entries": 116,
+        "bytes": 691195
+      },
+      "countries": {
+        "file": "zips/ProtonVPN_Xray_Countries.zip",
+        "entries": 10,
+        "bytes": 59595
+      }
+    }
+  },
+  "ovpn": {
+    "generatedAt": "2026-12-29T16:38:23.571Z",
+    "protocol": "tcp",
+    "account": "d***@gmail.com",
+    "archive": "zips/ProtonVPN_OVPN_TCP.zip",
+    "entries": 122,
+    "bytes": 412560,
+    "configs": [
+      {
+        "server": "CA-FREE#7",
+        "file": "ca-free-7.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CA-FREE#8",
+        "file": "ca-free-8.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CA-FREE#13",
+        "file": "ca-free-13.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CA-FREE#30",
+        "file": "ca-free-30.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CA-FREE#31",
+        "file": "ca-free-31.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CA-FREE#32",
+        "file": "ca-free-32.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CA-FREE#33",
+        "file": "ca-free-33.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CA-FREE#34",
+        "file": "ca-free-34.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CH-FREE#4",
+        "file": "ch-free-4.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CH-FREE#8",
+        "file": "ch-free-8.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "CH-FREE#11",
+        "file": "ch-free-11.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "JP-FREE#18",
+        "file": "jp-free-18.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "JP-FREE#19",
+        "file": "jp-free-19.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "JP-FREE#26",
+        "file": "jp-free-26.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "JP-FREE#27",
+        "file": "jp-free-27.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "JP-FREE#28",
+        "file": "jp-free-28.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "JP-FREE#29",
+        "file": "jp-free-29.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "JP-FREE#30",
+        "file": "jp-free-30.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "JP-FREE#31",
+        "file": "jp-free-31.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "MX-FREE#4",
+        "file": "mx-free-4.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "MX-FREE#12",
+        "file": "mx-free-12.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "MX-FREE#15",
+        "file": "mx-free-15.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "MX-FREE#16",
+        "file": "mx-free-16.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#2",
+        "file": "nl-free-2.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#133",
+        "file": "nl-free-133.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#135",
+        "file": "nl-free-135.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#136",
+        "file": "nl-free-136.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#137",
+        "file": "nl-free-137.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#138",
+        "file": "nl-free-138.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#139",
+        "file": "nl-free-139.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#140",
+        "file": "nl-free-140.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#141",
+        "file": "nl-free-141.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#142",
+        "file": "nl-free-142.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#143",
+        "file": "nl-free-143.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#144",
+        "file": "nl-free-144.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#145",
+        "file": "nl-free-145.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#146",
+        "file": "nl-free-146.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#147",
+        "file": "nl-free-147.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#148",
+        "file": "nl-free-148.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#149",
+        "file": "nl-free-149.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#150",
+        "file": "nl-free-150.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#151",
+        "file": "nl-free-151.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#152",
+        "file": "nl-free-152.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#153",
+        "file": "nl-free-153.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#157",
+        "file": "nl-free-157.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#159",
+        "file": "nl-free-159.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#160",
+        "file": "nl-free-160.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#162",
+        "file": "nl-free-162.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#164",
+        "file": "nl-free-164.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#209",
+        "file": "nl-free-209.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#210",
+        "file": "nl-free-210.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#211",
+        "file": "nl-free-211.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#227",
+        "file": "nl-free-227.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#228",
+        "file": "nl-free-228.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#229",
+        "file": "nl-free-229.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#230",
+        "file": "nl-free-230.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#231",
+        "file": "nl-free-231.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#233",
+        "file": "nl-free-233.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#237",
+        "file": "nl-free-237.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#243",
+        "file": "nl-free-243.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#248",
+        "file": "nl-free-248.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#249",
+        "file": "nl-free-249.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#255",
+        "file": "nl-free-255.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#278",
+        "file": "nl-free-278.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#282",
+        "file": "nl-free-282.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL-FREE#286",
+        "file": "nl-free-286.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL#963",
+        "file": "nl-free-963.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NL#966",
+        "file": "nl-free-966.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NO-FREE#7",
+        "file": "no-free-7.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NO-FREE#8",
+        "file": "no-free-8.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "NO-FREE#9",
+        "file": "no-free-9.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "PL-FREE#2",
+        "file": "pl-free-2.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "PL-FREE#17",
+        "file": "pl-free-17.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "RO-FREE#21",
+        "file": "ro-free-21.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "RO-FREE#27",
+        "file": "ro-free-27.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "RO-FREE#28",
+        "file": "ro-free-28.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "SG-FREE#4",
+        "file": "sg-free-4.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "SG-FREE#7",
+        "file": "sg-free-7.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "SG-FREE#15",
+        "file": "sg-free-15.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "SG-FREE#19",
+        "file": "sg-free-19.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "SG-FREE#25",
+        "file": "sg-free-25.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "SG-FREE#29",
+        "file": "sg-free-29.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "SG-FREE#30",
+        "file": "sg-free-30.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "SG-FREE#34",
+        "file": "sg-free-34.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#1",
+        "file": "us-free-1.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#2",
+        "file": "us-free-2.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#4",
+        "file": "us-free-4.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#27",
+        "file": "us-free-27.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#36",
+        "file": "us-free-36.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#51",
+        "file": "us-free-51.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#57",
+        "file": "us-free-57.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#58",
+        "file": "us-free-58.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#60",
+        "file": "us-free-60.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#66",
+        "file": "us-free-66.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#71",
+        "file": "us-free-71.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#76",
+        "file": "us-free-76.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#80",
+        "file": "us-free-80.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#81",
+        "file": "us-free-81.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#82",
+        "file": "us-free-82.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#84",
+        "file": "us-free-84.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#95",
+        "file": "us-free-95.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#96",
+        "file": "us-free-96.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#97",
+        "file": "us-free-97.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#98",
+        "file": "us-free-98.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#99",
+        "file": "us-free-99.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#100",
+        "file": "us-free-100.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#101",
+        "file": "us-free-101.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#102",
+        "file": "us-free-102.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#103",
+        "file": "us-free-103.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#104",
+        "file": "us-free-104.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#105",
+        "file": "us-free-105.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#107",
+        "file": "us-free-107.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#108",
+        "file": "us-free-108.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#109",
+        "file": "us-free-109.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#110",
+        "file": "us-free-110.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#116",
+        "file": "us-free-116.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#135",
+        "file": "us-free-135.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#137",
+        "file": "us-free-137.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#143",
+        "file": "us-free-143.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#145",
+        "file": "us-free-145.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#161",
+        "file": "us-free-161.protonvpn.tcp.ovpn"
+      },
+      {
+        "server": "US-FREE#163",
+        "file": "us-free-163.protonvpn.tcp.ovpn"
+      }
+    ]
+  }
+}
