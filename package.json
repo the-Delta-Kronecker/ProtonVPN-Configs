@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Daily downloader for ProtonVPN configuration archives from proton-generation.github.io",
   "scripts": {
-    "download": "node scripts/download.mjs"
+    "download": "node scripts/download.mjs",
+    "ovpn": "node scripts/proton-ovpn.mjs"
   },
   "dependencies": {
     "playwright": "^1.57.0"
