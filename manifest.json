@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:36:48.655Z",
+  "generatedAt": "2026-12-29T16:41:55.496Z",
   "source": "https://proton-generation.github.io/",
   "serverCount": 116,
   "countryCount": 10,
@@ -9,12 +9,12 @@
       "all": {
         "file": "zips/ProtonVPN_AmneziaWG_All.zip",
         "entries": 116,
-        "bytes": 346781
+        "bytes": 346716
       },
       "countries": {
         "file": "zips/ProtonVPN_AmneziaWG_Countries.zip",
         "entries": 10,
-        "bytes": 29905
+        "bytes": 29903
       }
     },
     "wiresock": {
@@ -22,12 +22,12 @@
       "all": {
         "file": "zips/ProtonVPN_WireSock_All.zip",
         "entries": 116,
-        "bytes": 59449
+        "bytes": 59384
       },
       "countries": {
         "file": "zips/ProtonVPN_WireSock_Countries.zip",
         "entries": 10,
-        "bytes": 5135
+        "bytes": 5133
       }
     },
     "clash": {
@@ -35,12 +35,12 @@
       "all": {
         "file": "zips/ProtonVPN_Clash_All.zip",
         "entries": 116,
-        "bytes": 380820
+        "bytes": 380728
       },
       "countries": {
         "file": "zips/ProtonVPN_Clash_Countries.zip",
         "entries": 10,
-        "bytes": 32835
+        "bytes": 32831
       }
     },
     "xray": {
@@ -48,22 +48,22 @@
       "all": {
         "file": "zips/ProtonVPN_Xray_All.zip",
         "entries": 116,
-        "bytes": 691195
+        "bytes": 691125
       },
       "countries": {
         "file": "zips/ProtonVPN_Xray_Countries.zip",
         "entries": 10,
-        "bytes": 59595
+        "bytes": 59593
       }
     }
   },
   "ovpn": {
-    "generatedAt": "2026-12-29T16:38:23.571Z",
+    "generatedAt": "2026-12-29T16:42:43.275Z",
     "protocol": "tcp",
     "account": "d***@gmail.com",
     "archive": "zips/ProtonVPN_OVPN_TCP.zip",
     "entries": 122,
-    "bytes": 412560,
+    "bytes": 412563,
     "configs": [
       {
         "server": "CA-FREE#7",
