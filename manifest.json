@@ -1,47 +1,47 @@
 {
-  "generatedAt": "2026-12-31T03:59:57.275Z",
+  "generatedAt": "2027-01-01T04:02:15.101Z",
   "source": "https://proton-generation.github.io/",
-  "serverCount": 125,
+  "serverCount": 119,
   "countryCount": 10,
   "zips": {
     "amneziawg": {
       "label": "AmneziaWG",
       "file": "zips/ProtonVPN_AmneziaWG_All.zip",
-      "entries": 125,
-      "bytes": 215129
+      "entries": 119,
+      "bytes": 204982
     },
     "wiresock_quic": {
       "label": "WireSock (Ip=quic, Ib=chrome)",
       "file": "zips/ProtonVPN_WireSock_QUIC_All.zip",
-      "entries": 125,
-      "bytes": 180754
+      "entries": 119,
+      "bytes": 172257
     },
     "wiresock_dns": {
       "label": "WireSock (Ip=dns, Ib=chrome)",
       "file": "zips/ProtonVPN_WireSock_DNS_All.zip",
-      "entries": 125,
-      "bytes": 180629
+      "entries": 119,
+      "bytes": 172138
     },
     "clash": {
       "label": "Clash",
       "file": "zips/ProtonVPN_Clash_All.zip",
-      "entries": 125,
-      "bytes": 165648
+      "entries": 119,
+      "bytes": 157912
     },
     "xray": {
       "label": "Xray",
       "file": "zips/ProtonVPN_Xray_All.zip",
-      "entries": 125,
-      "bytes": 524404
+      "entries": 119,
+      "bytes": 499398
     }
   },
   "ovpn": {
-    "generatedAt": "2026-12-31T04:00:12.653Z",
+    "generatedAt": "2027-01-01T04:02:33.398Z",
     "account": "d***@gmail.com",
     "tcp": {
       "archive": "zips/ProtonVPN_OVPN_TCP.zip",
       "entries": 122,
-      "bytes": 412603,
+      "bytes": 412556,
       "configs": [
         {
           "server": "CA-FREE#7",
@@ -536,7 +536,7 @@
     "udp": {
       "archive": "zips/ProtonVPN_OVPN_UDP.zip",
       "entries": 122,
-      "bytes": 413934,
+      "bytes": 413936,
       "configs": [
         {
           "server": "CA-FREE#7",
@@ -1030,37 +1030,13 @@
     }
   },
   "wireguard": {
-    "generatedAt": "2026-12-31T04:11:12.372Z",
+    "generatedAt": "2027-01-01T04:05:37.383Z",
     "archive": "zips/ProtonVPN_WireGuard.zip",
-    "entries": 97,
-    "bytes": 43163,
-    "created": 25,
-    "reused": 72,
-    "missing": [
-      "US-FREE#81",
-      "US-FREE#84",
-      "US-FREE#95",
-      "US-FREE#97",
-      "US-FREE#98",
-      "US-FREE#99",
-      "US-FREE#100",
-      "US-FREE#101",
-      "US-FREE#102",
-      "US-FREE#103",
-      "US-FREE#104",
-      "US-FREE#105",
-      "US-FREE#107",
-      "US-FREE#108",
-      "US-FREE#109",
-      "US-FREE#110",
-      "US-FREE#116",
-      "US-FREE#135",
-      "US-FREE#137",
-      "US-FREE#143",
-      "US-FREE#145",
-      "US-FREE#161",
-      "US-FREE#163"
-    ],
+    "entries": 120,
+    "bytes": 54110,
+    "created": 23,
+    "reused": 97,
+    "missing": [],
     "configs": [
       {
         "server": "CA-FREE#7",
@@ -1443,12 +1419,104 @@
         "file": "us-free-80.conf"
       },
       {
+        "server": "US-FREE#81",
+        "file": "us-free-81.conf"
+      },
+      {
         "server": "US-FREE#82",
         "file": "us-free-82.conf"
       },
       {
+        "server": "US-FREE#84",
+        "file": "us-free-84.conf"
+      },
+      {
+        "server": "US-FREE#95",
+        "file": "us-free-95.conf"
+      },
+      {
         "server": "US-FREE#96",
         "file": "us-free-96.conf"
+      },
+      {
+        "server": "US-FREE#97",
+        "file": "us-free-97.conf"
+      },
+      {
+        "server": "US-FREE#98",
+        "file": "us-free-98.conf"
+      },
+      {
+        "server": "US-FREE#99",
+        "file": "us-free-99.conf"
+      },
+      {
+        "server": "US-FREE#100",
+        "file": "us-free-100.conf"
+      },
+      {
+        "server": "US-FREE#101",
+        "file": "us-free-101.conf"
+      },
+      {
+        "server": "US-FREE#102",
+        "file": "us-free-102.conf"
+      },
+      {
+        "server": "US-FREE#103",
+        "file": "us-free-103.conf"
+      },
+      {
+        "server": "US-FREE#104",
+        "file": "us-free-104.conf"
+      },
+      {
+        "server": "US-FREE#105",
+        "file": "us-free-105.conf"
+      },
+      {
+        "server": "US-FREE#107",
+        "file": "us-free-107.conf"
+      },
+      {
+        "server": "US-FREE#108",
+        "file": "us-free-108.conf"
+      },
+      {
+        "server": "US-FREE#109",
+        "file": "us-free-109.conf"
+      },
+      {
+        "server": "US-FREE#110",
+        "file": "us-free-110.conf"
+      },
+      {
+        "server": "US-FREE#116",
+        "file": "us-free-116.conf"
+      },
+      {
+        "server": "US-FREE#135",
+        "file": "us-free-135.conf"
+      },
+      {
+        "server": "US-FREE#137",
+        "file": "us-free-137.conf"
+      },
+      {
+        "server": "US-FREE#143",
+        "file": "us-free-143.conf"
+      },
+      {
+        "server": "US-FREE#145",
+        "file": "us-free-145.conf"
+      },
+      {
+        "server": "US-FREE#161",
+        "file": "us-free-161.conf"
+      },
+      {
+        "server": "US-FREE#163",
+        "file": "us-free-163.conf"
       }
     ]
   },
@@ -1484,25 +1552,25 @@
   "combined": {
     "clash": {
       "file": "combined/ProtonVPN_Clash_All.yaml",
-      "proxies": 125
+      "proxies": 119
     },
     "xray": {
       "file": "combined/ProtonVPN_Xray_All.json",
-      "servers": 125,
-      "inbounds": 250,
-      "outbounds": 126
+      "servers": 119,
+      "inbounds": 238,
+      "outbounds": 120
     },
     "chained": {
       "socks": "127.0.0.1:9050",
       "clash": {
         "file": "chained/ProtonVPN_Clash_All.yaml",
-        "proxies": 125
+        "proxies": 119
       },
       "xray": {
         "file": "chained/ProtonVPN_Xray_All.json",
-        "servers": 125,
-        "inbounds": 250,
-        "outbounds": 127
+        "servers": 119,
+        "inbounds": 238,
+        "outbounds": 121
       }
     }
   }
